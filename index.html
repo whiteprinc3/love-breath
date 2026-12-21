@@ -1,0 +1,1235 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дыхание Любви — Корпус Истребителей</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#100e0c;
+  --bg2:#17130f;
+  --panel:#1d1813;
+  --panel2:#241d17;
+  --coffee:#39291e;
+  --coffee-light:#59402d;
+  --gold:#b99a70;
+  --gold-light:#d1b58e;
+  --cream:#e8dcc9;
+  --text:#e4d8c8;
+  --muted:#968777;
+  --line:#382c22;
+  --line2:#4a3829;
+  --white:#f5f1e9;
+  --shadow:0 8px 30px rgba(0,0,0,.22);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(105,72,43,.13),transparent 40%),
+    radial-gradient(ellipse at 90% 65%,rgba(75,51,31,.10),transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:Manrope,sans-serif;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  opacity:.2;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 4px);
+}
+
+button,input,select{font:inherit}
+button{color:inherit}
+a{color:inherit;text-decoration:none}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(16,14,12,.94);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.navwrap{
+  max-width:1220px;
+  margin:auto;
+  padding:15px 25px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand{
+  font:600 13px 'Noto Serif JP',serif;
+  color:var(--gold-light);
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+
+.tabs{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  gap:5px;
+}
+
+.tab{
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:4px;
+  cursor:pointer;
+  font-size:12px;
+  transition:.25s;
+}
+
+.tab:hover{
+  color:var(--cream);
+  background:rgba(185,154,112,.07);
+}
+
+.tab.active{
+  color:var(--gold-light);
+  background:var(--coffee);
+  border-color:var(--line2);
+}
+
+main{
+  max-width:1220px;
+  margin:auto;
+  padding:45px 25px 90px;
+  position:relative;
+  z-index:1;
+}
+
+.page{
+  display:none;
+  animation:appear .35s ease;
+}
+
+.page.active{display:block}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:none}
+}
+
+.hero{
+  min-height:390px;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  align-items:center;
+  gap:30px;
+  padding:35px 0 45px;
+}
+
+.eyebrow,.kicker{
+  font-size:10px;
+  letter-spacing:.25em;
+  color:var(--gold);
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+h1{
+  font:600 clamp(38px,5.5vw,67px)/1.15 'Noto Serif JP',serif;
+  margin:18px 0;
+  color:var(--cream);
+  letter-spacing:.02em;
+}
+
+h1 span{
+  color:var(--gold);
+  font-weight:400;
+}
+
+.lead{
+  max-width:660px;
+  color:var(--muted);
+  line-height:1.95;
+  font-size:14px;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:27px;
+}
+
+.btn{
+  border:1px solid var(--line2);
+  border-radius:4px;
+  padding:12px 19px;
+  background:var(--panel2);
+  color:var(--cream);
+  cursor:pointer;
+  font-weight:600;
+  font-size:12px;
+  transition:.25s;
+}
+
+.btn.primary{
+  background:var(--coffee-light);
+  border-color:var(--coffee-light);
+  color:var(--white);
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  border-color:var(--gold);
+  box-shadow:var(--shadow);
+}
+
+.btn.primary:hover{background:#705037}
+
+.art{
+  height:320px;
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+
+.orbit{
+  position:absolute;
+  width:255px;
+  height:255px;
+  border:1px solid rgba(185,154,112,.35);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(185,154,112,.08),transparent 70%);
+}
+
+.orbit::before,.orbit::after{
+  content:"";
+  position:absolute;
+  inset:20px;
+  border:1px dashed rgba(185,154,112,.3);
+  border-radius:50%;
+  transform:rotate(35deg) scaleX(.72);
+}
+
+.orbit::after{transform:rotate(-35deg) scaleX(.72)}
+
+.heart{
+  font:400 110px 'Noto Serif JP',serif;
+  color:var(--gold-light);
+  opacity:.55;
+  user-select:none;
+}
+
+.artlabel{
+  position:absolute;
+  bottom:8px;
+  font:500 9px 'Noto Serif JP',serif;
+  letter-spacing:.35em;
+  color:var(--muted);
+}
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+  margin:10px 0 55px;
+}
+
+.stat,.card,.panel{
+  background:linear-gradient(145deg,var(--panel),#191510);
+  border:1px solid var(--line);
+  border-radius:5px;
+  box-shadow:var(--shadow);
+}
+
+.stat{padding:22px}
+
+.stat strong{
+  display:block;
+  font:600 30px 'Noto Serif JP',serif;
+  color:var(--gold-light);
+}
+
+.stat span{
+  color:var(--muted);
+  font-size:11px;
+}
+
+.sectionhead{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:20px;
+  margin:20px 0 25px;
+}
+
+h2{
+  font:600 clamp(25px,3.5vw,35px) 'Noto Serif JP',serif;
+  margin:9px 0 0;
+  color:var(--cream);
+}
+
+h3{
+  font:600 16px 'Noto Serif JP',serif;
+  margin:0 0 12px;
+  color:var(--cream);
+}
+
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.85;
+  max-width:740px;
+  margin-top:10px;
+}
+
+.grid3{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.card{padding:23px;transition:.25s}
+
+.card:hover{
+  border-color:var(--line2);
+  transform:translateY(-2px);
+}
+
+.num{
+  font:600 11px 'Noto Serif JP',serif;
+  color:var(--gold);
+  letter-spacing:.15em;
+  margin-bottom:18px;
+}
+
+.card p,.panel p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin:0;
+}
+
+.panel{padding:25px;margin:16px 0}
+
+.two{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:14px 0;
+}
+
+.field label{
+  font-size:11px;
+  color:var(--gold-light);
+  font-weight:600;
+}
+
+input,select{
+  width:100%;
+  background:#15110e;
+  border:1px solid var(--line2);
+  border-radius:4px;
+  color:var(--cream);
+  padding:12px;
+  outline:none;
+  font-size:13px;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(185,154,112,.09);
+}
+
+select option{
+  background:var(--panel);
+  color:var(--cream);
+}
+
+.checkline{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--muted);
+  font-size:12px;
+  margin:14px 0;
+}
+
+.checkline input{
+  width:auto;
+  accent-color:var(--gold);
+}
+
+.result{
+  border:1px solid var(--line2);
+  background:#211a14;
+  border-radius:4px;
+  padding:17px;
+  margin-top:15px;
+  line-height:1.85;
+  font-size:13px;
+  color:var(--text);
+}
+
+.result strong{color:var(--gold-light)}
+
+.points{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+  align-items:center;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  color:var(--muted);
+}
+
+.points:last-child{border:0}
+
+.points b{
+  color:var(--gold-light);
+  white-space:nowrap;
+  font-weight:600;
+}
+
+.ranklist{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.rank{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:#17130f;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.rank b{
+  display:block;
+  color:var(--gold-light);
+  margin-bottom:5px;
+  font-weight:600;
+}
+
+.pill{
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:3px;
+  background:#302319;
+  border:1px solid var(--line2);
+  font-size:10px;
+  color:var(--gold-light);
+  margin:4px 4px 0 0;
+}
+
+.formcard{
+  position:relative;
+  overflow:hidden;
+}
+
+.formcard::after{
+  content:"型";
+  position:absolute;
+  right:15px;
+  top:10px;
+  font:400 38px 'Noto Serif JP',serif;
+  color:var(--gold);
+  opacity:.13;
+}
+
+.formcard .num{margin-bottom:12px}
+
+.member{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin-bottom:17px;
+}
+
+.avatar{
+  width:55px;
+  height:55px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#302319;
+  border:1px solid var(--line2);
+  font:400 24px 'Noto Serif JP',serif;
+  color:var(--gold-light);
+}
+
+.member small{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+.quote{
+  font:500 16px/1.9 'Noto Serif JP',serif;
+  color:var(--gold-light);
+  border-left:2px solid var(--gold);
+  padding:4px 0 4px 18px;
+  margin:20px 0;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.14em;
+  position:relative;
+  z-index:1;
+}
+
+/* БЕЛАЯ ПОЛЗУЩАЯ ЗМЕЙКА */
+
+#snakeLayer{
+  position:fixed;
+  inset:0;
+  z-index:25;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+#snakeCanvas{
+  width:100%;
+  height:100%;
+  display:block;
+}
+
+@media(max-width:800px){
+  .navwrap{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  .tabs{justify-content:flex-start}
+  .hero{grid-template-columns:1fr;padding-top:25px}
+  .art{height:230px}
+  .orbit{width:200px;height:200px}
+  .heart{font-size:80px}
+  .grid3,.two{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .ranklist{grid-template-columns:1fr}
+}
+
+@media(max-width:480px){
+  main{padding:28px 16px 60px}
+  .navwrap{padding:12px 16px}
+  .tab{padding:8px 10px;font-size:11px}
+  .stats{grid-template-columns:1fr}
+  .hero{gap:0}
+  .art{height:180px}
+  .heart{font-size:65px}
+  .points{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="snakeLayer">
+  <canvas id="snakeCanvas"></canvas>
+</div>
+
+<header>
+<div class="navwrap">
+ <div class="brand">恋の呼吸 · Дыхание Любви</div>
+ <nav class="tabs" aria-label="Разделы сайта">
+  <button class="tab active" data-page="home">Главная</button>
+  <button class="tab" data-page="promotion">Повышения</button>
+  <button class="tab" data-page="team">Состав</button>
+  <button class="tab" data-page="forms">Боевые формы</button>
+  <button class="tab" data-page="philosophy">Философия</button>
+  <button class="tab" data-page="cooking">Готовка</button>
+ </nav>
+</div>
+</header>
+
+<main>
+
+<section class="page active" id="home">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">恋の呼吸 · Koi no kokyū</div>
+   <h1>Дыхание <span>Любви</span></h1>
+   <p class="lead">
+    Искусство гибкости, стремительности и непредсказуемых атак.
+    Пройди путь от новичка до старшего истребителя, изучи требования,
+    устройство состава и боевые формы стиля, в котором сила неотделима от чувств.
+   </p>
+   <div class="actions">
+    <button class="btn primary" data-go="promotion">Рассчитать повышение</button>
+    <button class="btn" data-go="forms">Изучить формы</button>
+   </div>
+  </div>
+  <div class="art">
+   <div class="orbit"></div>
+   <div class="heart">恋</div>
+   <div class="artlabel">ЛЮБОВЬ · ГИБКОСТЬ · СКОРОСТЬ</div>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="stat"><strong>10</strong><span>ступеней повышения</span></div>
+  <div class="stat"><strong>6</strong><span>известных боевых форм</span></div>
+  <div class="stat"><strong>1</strong><span>глава направления</span></div>
+ </div>
+
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Добро пожаловать в стиль</div>
+   <h2>Сердце направления</h2>
+  </div>
+ </div>
+
+ <div class="grid3">
+  <article class="card">
+   <div class="num">01 / РАЗВИТИЕ</div>
+   <h3>Путь рангов</h3>
+   <p>Система баллов, рекомендаций и допусков к старшему составу. Рассчитай прогресс и проверь условия перехода.</p>
+  </article>
+  <article class="card">
+   <div class="num">02 / ДИСЦИПЛИНА</div>
+   <h3>Повышения</h3>
+   <p>Требования к каждому рангу, критерии начисления баллов, ограничения и необходимые одобрения.</p>
+  </article>
+  <article class="card">
+   <div class="num">03 / МАСТЕРСТВО</div>
+   <h3>Боевые формы</h3>
+   <p>Известные формы Дыхания Любви и принципы, на которых строится этот необычный стиль боя.</p>
+  </article>
+ </div>
+</section>
+
+<section class="page" id="promotion">
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Раздел 01 · развитие и дисциплина</div>
+   <h2>Повышения</h2>
+   <p class="sub">Вся система продвижения по рангам в одном месте. Проверяй требования, начисленные баллы, рекомендации и необходимые одобрения.</p>
+  </div>
+ </div>
+
+ <div class="two">
+  <div class="panel">
+   <h3>Калькулятор повышения</h3>
+   <div class="field">
+    <label for="rank">Переход между рангами</label>
+    <select id="rank">
+     <option value="final">Seito → Midzunoto</option>
+     <option value="10">Midzunoto → Midzunoe</option>
+     <option value="15">Midzunoe → Kanoto</option>
+     <option value="20">Kanoto → Kanoe</option>
+     <option value="25">Kanoe → Tsuchinoto</option>
+     <option value="30">Tsuchinoto → Tsuchinoe</option>
+     <option value="35">Tsuchinoe → Hinoto</option>
+     <option value="40">Hinoto → Hinoe</option>
+     <option value="45">Hinoe → Kinoto</option>
+     <option value="50">Kinoto → Kinoe</option>
+    </select>
+   </div>
+   <div class="field">
+    <label for="score">Набранные баллы</label>
+    <input id="score" type="number" min="0" value="0" placeholder="Например, 24">
+   </div>
+   <div class="field">
+    <label for="recommend">Рекомендация</label>
+    <select id="recommend">
+     <option value="0">Нет рекомендации</option>
+     <option value="6">1 уровень · +6 баллов</option>
+     <option value="12">2 уровень · +12 баллов</option>
+     <option value="skip">3 уровень · пропуск повышения</option>
+    </select>
+   </div>
+   <label class="checkline"><input type="checkbox" id="finalcheck"> Финальный отбор пройден</label>
+   <label class="checkline"><input type="checkbox" id="tsuguko"> Одобрение цугуко получено</label>
+   <label class="checkline"><input type="checkbox" id="leader"> Одобрение главы дыхания получено</label>
+   <button class="btn primary" id="calculate">Проверить условия</button>
+   <div class="result" id="result" aria-live="polite">
+    Выбери переход и введи количество баллов, чтобы проверить готовность к повышению.
+   </div>
+  </div>
+
+  <div class="panel">
+   <h3>Основной путь · Seito — Kinoe</h3>
+   <div class="ranklist">
+    <div class="rank"><b>01 · Seito → Midzunoto</b>Финальный отбор</div>
+    <div class="rank"><b>02 · Midzunoto → Midzunoe</b>10 баллов</div>
+    <div class="rank"><b>03 · Midzunoe → Kanoto</b>15 баллов</div>
+    <div class="rank"><b>04 · Kanoto → Kanoe</b>20 баллов</div>
+    <div class="rank"><b>05 · Kanoe → Tsuchinoto</b>25 баллов</div>
+    <div class="rank"><b>06 · Tsuchinoto → Tsuchinoe</b>30 баллов</div>
+    <div class="rank"><b>07 · Tsuchinoe → Hinoto</b>35 баллов</div>
+    <div class="rank"><b>08 · Hinoto → Hinoe</b>40 баллов</div>
+    <div class="rank"><b>09 · Hinoe → Kinoto</b>45 баллов + одобрение цугуко</div>
+    <div class="rank"><b>10 · Kinoto → Kinoe</b>50 баллов + одобрение главы</div>
+   </div>
+   <p style="margin-top:15px">
+    Рекомендации учитываются дополнительно к набранным баллам.
+    Пропуск ступени по рекомендации 3-го уровня доступен для обычных переходов,
+    но не отменяет специальные допуски старшего состава.
+   </p>
+  </div>
+ </div>
+
+ <div class="sectionhead">
+  <div><div class="kicker">Условия продвижения</div><h2>Рекомендации и лимиты</h2></div>
+ </div>
+
+ <div class="two">
+  <div class="panel">
+   <h3>Рекомендации</h3>
+   <div class="points"><span>Рекомендация · 1 уровень</span><b>+6 баллов</b></div>
+   <div class="points"><span>Рекомендация · 2 уровень</span><b>+12 баллов</b></div>
+   <div class="points"><span>Рекомендация · 3 уровень</span><b>Пропуск ступени</b></div>
+   <p style="margin-top:12px">Рекомендация подтверждает подготовку участника и применяется при проверке его повышения.</p>
+  </div>
+  <div class="panel">
+   <h3>Ограничения</h3>
+   <div class="points"><span>Убийство демона</span><b>Лимит 10 / ранг</b></div>
+   <div class="points"><span>Проверка устава</span><b>Лимит 1 / ранг</b></div>
+   <div class="points"><span>Изнурительная тренировка от 3-х Столпов одновременно</span><b>Лимит 1 / ранг</b></div>
+   <p style="margin-top:12px">Баллы сверх установленного лимита не добавляются к прогрессу текущего ранга.</p>
+  </div>
+ </div>
+
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Система активности</div>
+   <h2>Начисление баллов</h2>
+   <p class="sub">Все активности и их стоимость при продвижении по рангам.</p>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="points"><span>Убийство демона</span><b>+1 балл</b></div>
+  <div class="points"><span>Прослушать лекцию</span><b>+4 балла</b></div>
+  <div class="points"><span>Захват точек (4 точки = 2 балла)</span><b>+2 балла</b></div>
+  <div class="points"><span>Участие в МП (тренировки и т. п.)</span><b>+4 балла</b></div>
+  <div class="points"><span>Участие в событии направления</span><b>+5 баллов</b></div>
+  <div class="points"><span>Пройти проверку устава · лимит 1 на ранг</span><b>+4 балла</b></div>
+  <div class="points"><span>Участие в ГРП</span><b>+10 баллов</b></div>
+  <div class="points"><span>Выполнить поручение главы дыхания</span><b>+10 баллов</b></div>
+  <div class="points"><span>Выполнить поручение цугуко</span><b>+8 баллов</b></div>
+  <div class="points"><span>Проведение тренировки состава</span><b>+6 баллов</b></div>
+  <div class="points"><span>Изнурительная тренировка от 3-х Столпов одновременно · лимит 1 на ранг</span><b>+15 баллов</b></div>
+  <div class="points"><span>Захват важной точки</span><b>+5 баллов</b></div>
+  <div class="points"><span>Поручение от лидера организации</span><b>+13 баллов</b></div>
+ </div>
+</section>
+
+<section class="page" id="team">
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Раздел 02 · организация</div>
+   <h2>Состав дыхания</h2>
+   <p class="sub">Структура направления и распределение обязанностей между участниками.</p>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="member">
+   <div class="avatar">恋</div>
+   <div>
+    <h3 style="margin:0">Мицури Канроджи</h3>
+    <small>Столп Любви · глава направления</small>
+   </div>
+  </div>
+  <p>Руководитель Дыхания Любви. Отвечает за развитие направления, утверждает ключевые решения, организует подготовку бойцов и следит за готовностью старшего состава.</p>
+  <div class="pill">Глава дыхания</div>
+  <div class="pill">Столп Любви</div>
+ </div>
+ <div class="grid3">
+  <article class="card">
+   <div class="num">СТАРШИЙ СОСТАВ</div>
+   <h3>2 цугуко</h3>
+   <p>Помощники главы дыхания. Передают опыт, курируют подготовку бойцов и помогают оценивать готовность к повышению.</p>
+  </article>
+  <article class="card">
+   <div class="num">СРЕДНИЙ СОСТАВ</div>
+   <h3>3 инструктора</h3>
+   <p>Проводят занятия, отрабатывают базовые навыки и помогают участникам осваивать формы Дыхания Любви.</p>
+  </article>
+  <article class="card">
+   <div class="num">ОСНОВНОЙ СОСТАВ</div>
+   <h3>5 истребителей</h3>
+   <p>Участники направления, проходящие обучение и применяющие освоенные формы в рамках RP.</p>
+  </article>
+ </div>
+</section>
+
+<section class="page" id="forms">
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Раздел 03 · мастерство</div>
+   <h2>Боевые формы</h2>
+   <p class="sub">Дыхание Любви сочетает необычную гибкость тела, широкую амплитуду движений и стремительные атаки. Его стиль раскрывается через пластичность и точность.</p>
+  </div>
+ </div>
+ <div class="grid3">
+  <article class="card formcard">
+   <div class="num">壱ノ型 · ПЕРВАЯ ФОРМА</div>
+   <h3>Дрожь первой любви</h3>
+   <p>Стремительный выпад с серией гибких, размашистых движений клинка, позволяющих атаковать цель на высокой скорости.</p>
+  </article>
+  <article class="card formcard">
+   <div class="num">弐ノ型 · ВТОРАЯ ФОРМА</div>
+   <h3>Любовные узы</h3>
+   <p>Извилистая серия ударов, в которой клинок описывает дугообразные траектории и атакует противника с разных направлений.</p>
+  </article>
+  <article class="card formcard">
+   <div class="num">参ノ型 · ТРЕТЬЯ ФОРМА</div>
+   <h3>Дождь кошачьей любви</h3>
+   <p>Гибкая последовательность размашистых атак, напоминающих плавные и стремительные движения кошки.</p>
+  </article>
+  <article class="card formcard">
+   <div class="num">肆ノ型 · ЧЕТВЁРТАЯ ФОРМА</div>
+   <h3>Не раскрыта</h3>
+   <p>Название и особенности четвёртой формы официально не раскрыты. В описании направления она оставлена без выдуманных характеристик.</p>
+  </article>
+  <article class="card formcard">
+   <div class="num">伍ノ型 · ПЯТАЯ ФОРМА</div>
+   <h3>Колеблющаяся любовь, дикие когти</h3>
+   <p>Мощная атака с широким радиусом поражения, использующая гибкость клинка и резкие изменения траектории.</p>
+  </article>
+  <article class="card formcard">
+   <div class="num">陸ノ型 · ШЕСТАЯ ФОРМА</div>
+   <h3>Ветер кошачьих лап любви</h3>
+   <p>Серия быстрых и непрерывных атак, при которых клинок движется по сложным дугам, затрудняя противнику защиту.</p>
+  </article>
+ </div>
+ <div class="panel" style="margin-top:16px">
+  <h3>Особенности стиля</h3>
+  <p>Основу Дыхания Любви составляют гибкость, скорость, выносливость и умение менять направление атаки в движении. Стиль требует хорошего контроля тела и владения необычным гибким клинком.</p>
+ </div>
+</section>
+
+<section class="page" id="philosophy">
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Раздел 04 · мировоззрение</div>
+   <h2>Философия любви</h2>
+   <p class="sub">Сила не всегда выглядит суровой. Иногда именно открытость, искренность и привязанность становятся источником решимости.</p>
+  </div>
+ </div>
+ <div class="two">
+  <div class="panel">
+   <h3>Суть дыхания</h3>
+   <p>Дыхание Любви отражает эмоциональную силу своего пользователя. Его движения свободны и пластичны, а атаки могут быть одновременно изящными, непредсказуемыми и сокрушительными.</p>
+   <div class="quote">«Даже самое доброе сердце способно обрести силу, чтобы защитить дорогих ему людей».</div>
+  </div>
+  <div class="panel">
+   <h3>Путь Мицури</h3>
+   <p>Мицури Канроджи создала собственный стиль на основе Дыхания Пламени, приспособив его под природную гибкость, физические особенности и уникальный способ владения клинком.</p>
+   <p style="margin-top:12px">Дыхание Любви требует не только физической подготовки, но и уверенности в собственных движениях.</p>
+  </div>
+ </div>
+ <div class="grid3">
+  <article class="card"><div class="num">01</div><h3>Гибкость</h3><p>Умение свободно менять положение тела и направление удара.</p></article>
+  <article class="card"><div class="num">02</div><h3>Стремительность</h3><p>Быстрое сближение и непрерывное давление на противника.</p></article>
+  <article class="card"><div class="num">03</div><h3>Точность</h3><p>Контроль траектории клинка и выбор момента для атаки.</p></article>
+ </div>
+</section>
+
+<!-- НОВАЯ ВКЛАДКА: ГОТОВКА -->
+
+<section class="page" id="cooking">
+ <div class="sectionhead">
+  <div>
+   <div class="kicker">Раздел 05 · вкусы и предпочтения</div>
+   <h2>Готовка</h2>
+   <p class="sub">
+    Любимые блюда Столпов Корпуса Истребителей.
+    Изучи их предпочтения, чтобы знать, чем порадовать каждого из них за общим столом.
+   </p>
+  </div>
+ </div>
+
+ <div class="grid3">
+
+  <article class="card">
+   <div class="num">01 · ВОДА</div>
+   <h3>Гию Томиока</h3>
+   <p>Предпочитает лосося с дайконом. Простая и сдержанная еда, которая хорошо отражает его спокойный характер.</p>
+   <div class="pill">Лосось</div>
+   <div class="pill">Дайкон</div>
+  </article>
+
+  <article class="card">
+   <div class="num">02 · НАСЕКОМЫЕ</div>
+   <h3>Шинобу Кочо</h3>
+   <p>Любит имбирь, тушённый в соевом соусе. Блюдо с выраженным вкусом, сочетающее сладость и пряность.</p>
+   <div class="pill">Имбирь</div>
+   <div class="pill">Соевый соус</div>
+  </article>
+
+  <article class="card">
+   <div class="num">03 · ПЛАМЯ</div>
+   <h3>Кёджуро Ренгоку</h3>
+   <p>Его любимое блюдо — мисо-суп со сладким картофелем. Сытная и согревающая еда.</p>
+   <div class="pill">Мисо-суп</div>
+   <div class="pill">Батат</div>
+  </article>
+
+  <article class="card">
+   <div class="num">04 · ЗВУК</div>
+   <h3>Тенген Узуй</h3>
+   <p>Предпочитает сашими из фугу. Необычное блюдо, достойное его яркого и экстравагантного вкуса.</p>
+   <div class="pill">Сашими</div>
+   <div class="pill">Фугу</div>
+  </article>
+
+  <article class="card">
+   <div class="num">05 · ЛЮБОВЬ</div>
+   <h3>Мицури Канроджи</h3>
+   <p>Обожает сакура-моти — традиционные японские сладости с рисовым тестом и начинкой из красной фасоли. Также любит омурайсу и свиные котлеты.</p>
+   <div class="pill">Сакура-моти</div>
+   <div class="pill">Омурайсу</div>
+   <div class="pill">Свиные котлеты</div>
+  </article>
+
+  <article class="card">
+   <div class="num">06 · ТУМАН</div>
+   <h3>Муичиро Токито</h3>
+   <p>Любит фурофуки-дайкон — тушёную редьку дайкон, подаваемую с мисо-соусом.</p>
+   <div class="pill">Дайкон</div>
+   <div class="pill">Мисо</div>
+  </article>
+
+  <article class="card">
+   <div class="num">07 · ЗМЕЯ</div>
+   <h3>Обанай Игуро</h3>
+   <p>Предпочитает водоросли, маринованные в уксусе. Небольшая и довольно простая закуска.</p>
+   <div class="pill">Водоросли</div>
+   <div class="pill">Уксусный маринад</div>
+  </article>
+
+  <article class="card">
+   <div class="num">08 · ВЕТЕР</div>
+   <h3>Санеми Шинадзугава</h3>
+   <p>Его любимое лакомство — охаги. Это рисовые сладости, покрытые пастой из красной фасоли.</p>
+   <div class="pill">Охаги</div>
+   <div class="pill">Красная фасоль</div>
+  </article>
+
+  <article class="card">
+   <div class="num">09 · КАМЕНЬ</div>
+   <h3>Гёмей Химеджима</h3>
+   <p>Предпочитает такикоми-гохан — рис, приготовленный вместе с мясом, грибами, овощами и приправами.</p>
+   <div class="pill">Рис</div>
+   <div class="pill">Грибы</div>
+   <div class="pill">Овощи</div>
+  </article>
+
+ </div>
+
+ <div class="panel" style="margin-top:16px">
+  <h3>Кулинарная заметка</h3>
+  <p>
+   Предпочтения собраны по сведениям о персонажах из дополнительных материалов
+   и аниме. Используй их как ориентир при организации совместных трапез
+   и приготовлении еды для Столпов.
+  </p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+恋の呼吸 · ДЫХАНИЕ ЛЮБВИ · КОРПУС ИСТРЕБИТЕЛЕЙ
+</footer>
+
+<script>
+
+/* ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ */
+
+const tabs=[...document.querySelectorAll('.tab')];
+const pages=[...document.querySelectorAll('.page')];
+
+function showPage(id){
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  tabs.forEach(t=>t.classList.toggle('active',t.dataset.page===id));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+tabs.forEach(t=>t.addEventListener('click',()=>showPage(t.dataset.page)));
+
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.addEventListener('click',()=>showPage(b.dataset.go));
+});
+
+
+/* КАЛЬКУЛЯТОР ПОВЫШЕНИЙ */
+
+const rank=document.getElementById('rank');
+const score=document.getElementById('score');
+const recommend=document.getElementById('recommend');
+
+document.getElementById('calculate').addEventListener('click',()=>{
+
+  const target=rank.value;
+  const base=Math.max(0,Number(score.value)||0);
+  const rec=recommend.value;
+
+  const finalOK=document.getElementById('finalcheck').checked;
+  const tsu=document.getElementById('tsuguko').checked;
+  const lead=document.getElementById('leader').checked;
+
+  const out=document.getElementById('result');
+
+  if(target==='final'){
+    out.innerHTML=finalOK
+      ?'<strong>Условие выполнено.</strong><br>Финальный отбор пройден — переход Seito → Midzunoto доступен.'
+      :'<strong>Нужен финальный отбор.</strong><br>Пройдите финальный отбор, чтобы получить повышение.';
+    return;
+  }
+
+  const needed=Number(target);
+  const bonus=rec==='skip'?0:Number(rec);
+  const total=base+bonus;
+
+  if(rec==='skip'){
+    out.innerHTML=
+      '<strong>Рекомендация 3-го уровня.</strong><br>'+
+      'Пропуск ступени возможен по подтверждённой рекомендации. '+
+      'Для переходов в старший состав всё равно требуются специальные одобрения.';
+    return;
+  }
+
+  if(total<needed){
+    out.innerHTML=
+      '<strong>Недостаточно баллов.</strong><br>'+
+      'Текущий счёт: '+total+' из '+needed+
+      '. Не хватает '+(needed-total)+' баллов.';
+    return;
+  }
+
+  if(target==='45'&&!tsu){
+    out.innerHTML=
+      '<strong>Баллов достаточно ('+total+'/'+needed+'), но повышение пока недоступно.</strong><br>'+
+      'Необходимо одобрение цугуко.';
+    return;
+  }
+
+  if(target==='50'&&!lead){
+    out.innerHTML=
+      '<strong>Баллов достаточно ('+total+'/'+needed+'), но повышение пока недоступно.</strong><br>'+
+      'Необходимо одобрение главы дыхания.';
+    return;
+  }
+
+  out.innerHTML=
+    '<strong>Условия выполнены.</strong><br>'+
+    'Текущий счёт: '+total+' из '+needed+
+    '. Переход доступен при подтверждении результатов администрацией направления.';
+});
+
+
+/* САМОСТОЯТЕЛЬНО ПОЛЗУЩАЯ ЗМЕЙКА */
+
+const canvas=document.getElementById('snakeCanvas');
+const ctx=canvas.getContext('2d');
+
+let W=0;
+let H=0;
+let DPR=1;
+
+function resizeSnake(){
+  DPR=Math.min(window.devicePixelRatio||1,2);
+  W=window.innerWidth;
+  H=window.innerHeight;
+
+  canvas.width=W*DPR;
+  canvas.height=H*DPR;
+  canvas.style.width=W+'px';
+  canvas.style.height=H+'px';
+
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+
+window.addEventListener('resize',resizeSnake);
+resizeSnake();
+
+
+/* УКОРОЧЕННАЯ И БОЛЕЕ АКТИВНАЯ ЗМЕЙКА */
+
+const snake={
+  length:28,
+  spacing:5.5,
+  speed:0.0055,
+  points:[],
+  time:0
+};
+
+
+/* Более динамичная траектория с частыми поворотами */
+
+function getSnakePath(t){
+
+  const x=
+    W/2+
+    Math.sin(t*1.2)*W*0.32+
+    Math.sin(t*2.7)*W*0.13+
+    Math.cos(t*3.8)*W*0.055;
+
+  const y=
+    H/2+
+    Math.sin(t*1.7)*H*0.32+
+    Math.cos(t*2.9)*H*0.16+
+    Math.sin(t*4.2)*H*0.055;
+
+  return {x,y};
+}
+
+
+function initSnake(){
+  snake.points=[];
+
+  const start=getSnakePath(0);
+
+  for(let i=0;i<snake.length;i++){
+    snake.points.push({
+      x:start.x-i*snake.spacing,
+      y:start.y
+    });
+  }
+}
+
+initSnake();
+
+
+function drawSnake(){
+
+  ctx.clearRect(0,0,W,H);
+
+  const head=getSnakePath(snake.time);
+
+  snake.points[0].x=head.x;
+  snake.points[0].y=head.y;
+
+  // Тело следует за головой.
+
+  for(let i=1;i<snake.length;i++){
+
+    const prev=snake.points[i-1];
+    const current=snake.points[i];
+
+    const dx=prev.x-current.x;
+    const dy=prev.y-current.y;
+
+    const distance=Math.sqrt(dx*dx+dy*dy)||1;
+
+    current.x+=dx/distance*(distance-snake.spacing);
+    current.y+=dy/distance*(distance-snake.spacing);
+  }
+
+  // Рисуем тело от хвоста к голове.
+
+  for(let i=snake.length-1;i>=0;i--){
+
+    const p=snake.points[i];
+    const progress=i/snake.length;
+    const radius=4.3*(1-progress)+1.2;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,radius,0,Math.PI*2);
+
+    ctx.fillStyle=`rgba(245,241,233,${0.9-progress*0.18})`;
+    ctx.shadowColor='rgba(255,255,255,.35)';
+    ctx.shadowBlur=5;
+
+    ctx.fill();
+  }
+
+  ctx.shadowBlur=0;
+
+  // Голова.
+
+  const before=snake.points[1];
+
+  const angle=Math.atan2(
+    head.y-before.y,
+    head.x-before.x
+  );
+
+  ctx.save();
+  ctx.translate(head.x,head.y);
+  ctx.rotate(angle);
+
+  ctx.beginPath();
+  ctx.ellipse(0,0,8,6,0,0,Math.PI*2);
+
+  ctx.fillStyle='#f5f1e9';
+  ctx.shadowColor='rgba(255,255,255,.5)';
+  ctx.shadowBlur=8;
+  ctx.fill();
+
+  ctx.shadowBlur=0;
+
+  // Глаза.
+
+  ctx.fillStyle='#17130f';
+
+  ctx.beginPath();
+  ctx.arc(3,-3,1.2,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.arc(3,3,1.2,0,Math.PI*2);
+  ctx.fill();
+
+  // Раздвоенный язык.
+
+  ctx.strokeStyle='#e8d9c5';
+  ctx.lineWidth=1;
+
+  ctx.beginPath();
+  ctx.moveTo(7,0);
+  ctx.lineTo(12,0);
+  ctx.lineTo(15,-2);
+
+  ctx.moveTo(12,0);
+  ctx.lineTo(15,2);
+
+  ctx.stroke();
+
+  ctx.restore();
+
+  snake.time+=snake.speed;
+
+  requestAnimationFrame(drawSnake);
+}
+
+drawSnake();
+
+</script>
+
+</body>
+</html>
